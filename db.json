@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Valmista ette matemaatika kontrolltööks",
+      "description": "Korda teemasid: valemid, ülesanded, kontrollküsimused.",
+      "dueDate": "2026-02-28",
+      "priority": "high",
+      "category": "school",
+      "status": "todo",
+      "createdAt": 0
+    }
+  ]
+}
