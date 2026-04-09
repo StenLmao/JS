@@ -1,200 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="et">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Igapäevaste ülesannete planeerija</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-
-  <!-- PÄIS -->
-  <header class="header">
-    <div class="container header__inner">
-      <div class="brand">
-        <span class="brand__logo" aria-hidden="true">✓</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
         <div>
-          <h1 class="brand__title">Igapäevaste ülesannete planeerija</h1>
-          <p class="brand__subtitle">Lihtne prototüüp: lisa, vaata ja planeeri</p>
-        </div>
-      </div>
-
-      <nav class="nav" aria-label="Peamenüü">
-        <a class="nav__link nav__link--active" href="#dashboard">Avaleht</a>
-        <a class="nav__link" href="#tasks">Ülesanded</a>
-        <a class="nav__link" href="#stats">Ülevaade</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- PÕHISISU -->
-  <main class="main">
-    <div class="container grid">
-
-      <!-- VASAK: vorm + filtrid -->
-      <section class="card" id="dashboard" aria-labelledby="addTaskTitle">
-        <div class="card__header">
-          <h2 class="card__title" id="addTaskTitle">Lisa uus ülesanne</h2>
-          <p class="card__desc">Sisesta pealkiri, vali prioriteet ja tähtaeg.</p>
+          <p class="eyebrow">Õpilase planeerija</p>
+          <h1>Halda oma ülesandeid otse veebilehel</h1>
         </div>
 
-        <form class="form">
-          <div class="form__row">
-            <label class="label" for="taskTitle">Ülesande pealkiri</label>
-            <input class="input" id="taskTitle" type="text" placeholder="Nt. Tee kodutöö / Trenn / Poekäik" />
+        <div class="stats-grid">
+          <article class="stat-card"><span>Kokku</span><strong id="statTotal">0</strong></article>
+          <article class="stat-card"><span>Tegemata</span><strong id="statTodo">0</strong></article>
+          <article class="stat-card"><span>Tegemisel</span><strong id="statDoing">0</strong></article>
+          <article class="stat-card"><span>Valmis</span><strong id="statDone">0</strong></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <h2>Lisa uus ülesanne</h2>
           </div>
 
-          <div class="form__row">
-            <label class="label" for="taskDesc">Kirjeldus</label>
-            <textarea class="textarea" id="taskDesc" rows="3" placeholder="Lühike selgitus (valikuline)"></textarea>
-          </div>
+          <form class="task-form" id="taskForm">
+            <label>
+              Pealkiri
+              <input name="title" type="text" placeholder="Nt kodutöö, trenn, poeskäik" required />
+            </label>
 
-          <div class="form__row form__row--grid">
-            <div>
-              <label class="label" for="taskDate">Tähtaeg</label>
-              <input class="input" id="taskDate" type="date" />
+            <label>
+              Kirjeldus
+              <textarea name="description" placeholder="Lühike kirjeldus"></textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Tähtaeg
+                <input name="dueDate" type="date" />
+              </label>
+
+              <label>
+                Prioriteet
+                <select name="priority">
+                  <option value="low">Madal</option>
+                  <option value="medium" selected>Keskmine</option>
+                  <option value="high">Kõrge</option>
+                </select>
+              </label>
             </div>
 
+            <div class="form-row">
+              <label>
+                Kategooria
+                <select name="category">
+                  <option value="school">Kool</option>
+                  <option value="work">Töö</option>
+                  <option value="home">Kodu</option>
+                  <option value="personal">Isiklik</option>
+                  <option value="other" selected>Muu</option>
+                </select>
+              </label>
+
+              <label>
+                Staatus
+                <select name="status">
+                  <option value="todo" selected>Tegemata</option>
+                  <option value="doing">Tegemisel</option>
+                  <option value="done">Valmis</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="task-actions task-actions--stack">
+              <button class="primary-button" type="submit">Lisa ülesanne</button>
+              <button class="secondary-button" type="reset">Tühjenda väljad</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading with-actions">
             <div>
-              <label class="label" for="taskPriority">Prioriteet</label>
-              <select class="select" id="taskPriority">
-                <option value="low">Madal</option>
-                <option value="medium" selected>Keskmine</option>
-                <option value="high">Kõrge</option>
+              <h2>Ülesanded</h2>
+            </div>
+            <button class="secondary-button" type="button" id="resetTasksBtn">Taasta algandmed</button>
+          </div>
+
+          <section class="toolbar">
+            <label>
+              Otsing
+              <input id="searchInput" type="text" placeholder="Otsi pealkirja või kirjelduse järgi" />
+            </label>
+
+            <label>
+              Staatus
+              <select id="statusFilter">
+                <option value="all">Kõik</option>
+                <option value="todo">Tegemata</option>
+                <option value="doing">Tegemisel</option>
+                <option value="done">Valmis</option>
               </select>
-            </div>
-          </div>
+            </label>
 
-          <div class="form__row form__row--grid">
-            <div>
-              <label class="label" for="taskCategory">Kategooria</label>
-              <select class="select" id="taskCategory">
+            <label>
+              Kategooria
+              <select id="categoryFilter">
+                <option value="all">Kõik</option>
                 <option value="school">Kool</option>
                 <option value="work">Töö</option>
-                <option value="home" selected>Kodu</option>
-                <option value="health">Tervis</option>
+                <option value="home">Kodu</option>
+                <option value="personal">Isiklik</option>
                 <option value="other">Muu</option>
               </select>
-            </div>
+            </label>
 
-            <div>
-              <label class="label" for="taskStatus">Staatus</label>
-              <select class="select" id="taskStatus">
-                <option value="todo" selected>Tegemata</option>
-                <option value="doing">Pooleli</option>
-                <option value="done">Tehtud</option>
+            <label>
+              Sorteeri
+              <select id="sortBy">
+                <option value="dueDate">Tähtaja järgi</option>
+                <option value="priority">Prioriteedi järgi</option>
+                <option value="status">Staatuse järgi</option>
+                <option value="createdAt">Uuemad enne</option>
               </select>
-            </div>
-          </div>
+            </label>
+          </section>
 
-          <!-- Prototüübis nupud ei tee midagi (JS puudub) -->
-          <div class="form__actions">
-            <button class="btn btn--primary" type="button">Lisa ülesanne</button>
-            <button class="btn btn--ghost" type="reset">Tühjenda</button>
-          </div>
-        </form>
-
-        <hr class="divider" />
-
-        <div class="filters">
-          <h3 class="filters__title">Kiirfiltrid</h3>
-          <div class="chip-row">
-            <button class="chip chip--active" type="button">Kõik</button>
-            <button class="chip" type="button">Tänaseks</button>
-            <button class="chip" type="button">Kõrge prioriteet</button>
-            <button class="chip" type="button">Tehtud</button>
-          </div>
-          <p class="hint">* Filtrid on prototüübis visuaalsed.</p>
-        </div>
+          <section id="taskList" class="task-list"></section>
+        </article>
       </section>
+    </main>
 
-      <!-- PAREM: ülesannete loend/kaardid -->
-      <section class="card" id="tasks" aria-labelledby="taskListTitle">
-        <div class="card__header">
-          <h2 class="card__title" id="taskListTitle">Sinu ülesanded</h2>
-          <p class="card__desc">Näidisandmed: loendi/kaartide kujundus.</p>
-        </div>
-
-        <ul class="task-list" role="list">
-          <li class="task">
-            <div class="task__top">
-              <span class="badge badge--high">Kõrge</span>
-              <span class="meta">Tähtaeg: 28.02</span>
-            </div>
-            <h3 class="task__title">Valmista ette matemaatika kontrolltööks</h3>
-            <p class="task__desc">Korda teemasid: valemid, ülesanded, kontrollküsimused.</p>
-            <div class="task__bottom">
-              <span class="tag">Kool</span>
-              <span class="status status--todo">Tegemata</span>
-            </div>
-          </li>
-
-          <li class="task">
-            <div class="task__top">
-              <span class="badge badge--medium">Keskmine</span>
-              <span class="meta">Tähtaeg: 26.02</span>
-            </div>
-            <h3 class="task__title">Tee 30 minutit trenni</h3>
-            <p class="task__desc">Kerge jooks või kodune treeningkava.</p>
-            <div class="task__bottom">
-              <span class="tag">Tervis</span>
-              <span class="status status--doing">Pooleli</span>
-            </div>
-          </li>
-
-          <li class="task task--done">
-            <div class="task__top">
-              <span class="badge badge--low">Madal</span>
-              <span class="meta">Tähtaeg: 25.02</span>
-            </div>
-            <h3 class="task__title">Korista tuba</h3>
-            <p class="task__desc">Tolm, põrand, laud, prügikast.</p>
-            <div class="task__bottom">
-              <span class="tag">Kodu</span>
-              <span class="status status--done">Tehtud</span>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- ALL: lihtne “ülevaade” plokk -->
-      <section class="card card--wide" id="stats" aria-labelledby="overviewTitle">
-        <div class="card__header">
-          <h2 class="card__title" id="overviewTitle">Ülevaade</h2>
-          <p class="card__desc">Kokkuvõtte “widgetid” (visuaalne prototüüp).</p>
-        </div>
-
-        <div class="stats">
-          <div class="stat">
-            <p class="stat__label">Ülesandeid kokku</p>
-            <p class="stat__value">3</p>
-          </div>
-          <div class="stat">
-            <p class="stat__label">Tegemata</p>
-            <p class="stat__value">1</p>
-          </div>
-          <div class="stat">
-            <p class="stat__label">Pooleli</p>
-            <p class="stat__value">1</p>
-          </div>
-          <div class="stat">
-            <p class="stat__label">Tehtud</p>
-            <p class="stat__value">1</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="container footer__inner">
-          <p>© Igapäevaste ülesannete planeerija — HTML/CSS prototüüp</p>
-         <p class="footer__small">Lisaloogika (salvestus, lisamine, filtrid) tuleks teha JavaScriptiga.</p>
-       </div>
-      </footer>
-    </div>
-  </main>
-
-  <!-- JALUS -->
-  
-
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
